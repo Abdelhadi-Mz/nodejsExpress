@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="/">📚 Bibliothèque</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="/">Accueil</a></li>
+    <li><a href="/livres">Livres</a></li>
+    <li><a href="/auteurs">Auteurs</a></li>
+    <li><a href="/livres/ajouter">+ Ajouter un livre</a></li>
+    <li><a href="/auteurs/ajouter">+ Ajouter un auteur</a></li>
+  </ul>
+  <form class="search-form" action="/livres/recherche" method="GET">
+    <input type="text" name="q" placeholder="Rechercher un livre..." value="<%= typeof query !== 'undefined' ? query : '' %>">
+    <button type="submit">🔍</button>
+  </form>
+</nav>

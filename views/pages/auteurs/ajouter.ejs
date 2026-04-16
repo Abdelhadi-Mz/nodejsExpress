@@ -1,0 +1,34 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1>Ajouter un Auteur</h1>
+</div>
+
+<% if (typeof erreur !== 'undefined' && erreur) { %>
+  <div class="alert alert-danger"><%= erreur %></div>
+<% } %>
+
+<form action="/auteurs/ajouter" method="POST" class="form-card">
+  <div class="form-group">
+    <label for="nom">Nom *</label>
+    <input type="text" id="nom" name="nom" required>
+  </div>
+  <div class="form-group">
+    <label for="prenom">Prénom *</label>
+    <input type="text" id="prenom" name="prenom" required>
+  </div>
+  <div class="form-group">
+    <label for="nationalite">Nationalité</label>
+    <input type="text" id="nationalite" name="nationalite">
+  </div>
+  <div class="form-group">
+    <label for="biographie">Biographie</label>
+    <textarea id="biographie" name="biographie" rows="4"></textarea>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a href="/auteurs" class="btn btn-secondary">Annuler</a>
+  </div>
+</form>
+
+<%- include('../../partials/footer') %>

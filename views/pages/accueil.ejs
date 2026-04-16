@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+
+<section class="hero">
+  <h1>Bienvenue dans la Bibliothèque</h1>
+  <p>Gérez vos livres et auteurs facilement.</p>
+  <div class="hero-buttons">
+    <a href="/livres" class="btn btn-primary">Voir les livres</a>
+    <a href="/auteurs" class="btn btn-secondary">Voir les auteurs</a>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-card">
+    <h2><%= typeof totalLivres !== 'undefined' ? totalLivres : 0 %></h2>
+    <p>Livres</p>
+  </div>
+  <div class="stat-card">
+    <h2><%= typeof totalAuteurs !== 'undefined' ? totalAuteurs : 0 %></h2>
+    <p>Auteurs</p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

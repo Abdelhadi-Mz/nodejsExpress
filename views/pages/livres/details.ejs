@@ -1,0 +1,25 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1><%= livre.titre %></h1>
+  <div>
+    <a href="/livres/<%= livre.id %>/modifier" class="btn btn-warning">Modifier</a>
+    <a href="/livres" class="btn btn-secondary">Retour</a>
+  </div>
+</div>
+
+<div class="detail-card">
+  <p><strong>Auteur :</strong>
+    <% if (livre.auteur_id) { %>
+      <a href="/auteurs/<%= livre.auteur_id %>"><%= livre.auteur_nom || 'N/A' %></a>
+    <% } else { %>
+      N/A
+    <% } %>
+  </p>
+  <p><strong>ISBN :</strong> <%= livre.isbn || 'N/A' %></p>
+  <p><strong>Année :</strong> <%= livre.annee_publication || 'N/A' %></p>
+  <p><strong>Genre :</strong> <%= livre.genre || 'N/A' %></p>
+  <p><strong>Description :</strong> <%= livre.description || 'Aucune description disponible.' %></p>
+</div>
+
+<%- include('../../partials/footer') %>

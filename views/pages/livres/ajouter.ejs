@@ -1,0 +1,47 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1>Ajouter un Livre</h1>
+</div>
+
+<% if (typeof erreur !== 'undefined' && erreur) { %>
+  <div class="alert alert-danger"><%= erreur %></div>
+<% } %>
+
+<form action="/livres/ajouter" method="POST" class="form-card">
+  <div class="form-group">
+    <label for="titre">Titre *</label>
+    <input type="text" id="titre" name="titre" required>
+  </div>
+  <div class="form-group">
+    <label for="auteur_id">Auteur *</label>
+    <select id="auteur_id" name="auteur_id" required>
+      <option value="">-- Sélectionner un auteur --</option>
+      <% auteurs.forEach(auteur => { %>
+        <option value="<%= auteur.id %>"><%= auteur.nom %> <%= auteur.prenom %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="isbn">ISBN</label>
+    <input type="text" id="isbn" name="isbn">
+  </div>
+  <div class="form-group">
+    <label for="annee_publication">Année de publication</label>
+    <input type="number" id="annee_publication" name="annee_publication" min="0" max="<%= new Date().getFullYear() %>">
+  </div>
+  <div class="form-group">
+    <label for="genre">Genre</label>
+    <input type="text" id="genre" name="genre">
+  </div>
+  <div class="form-group">
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4"></textarea>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a href="/livres" class="btn btn-secondary">Annuler</a>
+  </div>
+</form>
+
+<%- include('../../partials/footer') %>

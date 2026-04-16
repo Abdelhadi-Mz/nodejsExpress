@@ -1,0 +1,31 @@
+<%- include('../../partials/header') %>
+
+<div class="page-header">
+  <h1><%= auteur.nom %> <%= auteur.prenom %></h1>
+  <div>
+    <a href="/auteurs/<%= auteur.id %>/modifier" class="btn btn-warning">Modifier</a>
+    <a href="/auteurs" class="btn btn-secondary">Retour</a>
+  </div>
+</div>
+
+<div class="detail-card">
+  <p><strong>Nationalité :</strong> <%= auteur.nationalite || 'N/A' %></p>
+  <p><strong>Biographie :</strong> <%= auteur.biographie || 'Aucune biographie disponible.' %></p>
+</div>
+
+<h2>Livres de cet auteur</h2>
+<% if (typeof livres !== 'undefined' && livres.length > 0) { %>
+  <div class="cards-grid">
+    <% livres.forEach(livre => { %>
+      <div class="card">
+        <h3><%= livre.titre %></h3>
+        <p>Année : <%= livre.annee_publication || 'N/A' %></p>
+        <a href="/livres/<%= livre.id %>" class="btn btn-sm">Voir</a>
+      </div>
+    <% }) %>
+  </div>
+<% } else { %>
+  <p class="empty-msg">Aucun livre enregistré pour cet auteur.</p>
+<% } %>
+
+<%- include('../../partials/footer') %>

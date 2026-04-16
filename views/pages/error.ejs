@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+
+<div class="error-page">
+  <h1>Erreur</h1>
+  <p><%= typeof message !== 'undefined' ? message : 'Une erreur est survenue.' %></p>
+  <% if (typeof error !== 'undefined' && process.env.NODE_ENV === 'development') { %>
+    <pre class="error-stack"><%= error.stack %></pre>
+  <% } %>
+  <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+</div>
+
+<%- include('../partials/footer') %>
